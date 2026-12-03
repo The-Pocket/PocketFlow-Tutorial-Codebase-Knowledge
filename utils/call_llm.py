@@ -55,10 +55,11 @@ def _call_llm_provider(prompt: str) -> str:
     """
     Call an LLM provider based on environment variables.
     Environment variables:
-    - LLM_PROVIDER: "OLLAMA" or "XAI"
-    - <provider>_MODEL: Model name (e.g., OLLAMA_MODEL, XAI_MODEL)
-    - <provider>_BASE_URL: Base URL without endpoint (e.g., OLLAMA_BASE_URL, XAI_BASE_URL)
-    - <provider>_API_KEY: API key (e.g., OLLAMA_API_KEY, XAI_API_KEY; optional for providers that don't require it)
+    - LLM_PROVIDER: "OLLAMA", "XAI" or "NVIDIA"
+    - <provider>_MODEL: Model name (e.g., OLLAMA_MODEL, XAI_MODEL, NVIDIA_MODEL)
+    - <provider>_BASE_URL: Base URL without endpoint (e.g., OLLAMA_BASE_URL, XAI_BASE_URL,
+      NVIDIA_BASE_URL=https://integrate.api.nvidia.com)
+    - <provider>_API_KEY: API key (e.g., OLLAMA_API_KEY, XAI_API_KEY, NVIDIA_API_KEY; optional for providers that don't require it)
     The endpoint /v1/chat/completions will be appended to the base URL.
     """
     logger.info(f"PROMPT: {prompt}") # log the prompt
